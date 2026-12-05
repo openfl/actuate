@@ -25,6 +25,21 @@ jobs:
             !package.json
           if-no-files-found: error
 
+  easing-tests:
+    runs-on: ubuntu-latest
+    steps:
+
+      - uses: actions/checkout@v6
+
+      - uses: krdlab/setup-haxe@v2
+        with:
+          haxe-version: 4.0.5
+
+      - name: Run easing tests
+        working-directory: test
+        run: |
+          haxe easing.hxml
+
   docs:
     runs-on: ubuntu-latest
     steps:

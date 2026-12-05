@@ -1,0 +1,5 @@
+## Easing consistency checks, run from this directory: haxe easing.hxml
+-cp ../src
+-cp easing
+-main EasingTest
+--interp

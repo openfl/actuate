@@ -10,7 +10,7 @@ class Elastic {
 	
 	
 	public static var easeIn (default, null):IEasing = new ElasticEaseIn (0.1, 0.4);
-	public static var easeInOut (default, null):IEasing = new ElasticEaseInOut (0.1, 0.4);
+	public static var easeInOut (default, null):IEasing = new ElasticEaseInOut (0.1, 0.45);
 	public static var easeOut (default, null):IEasing = new ElasticEaseOut (0.1, 0.4);
 	
 
@@ -55,6 +55,7 @@ private class ElasticEaseIn implements IEasing {
 	public function calculate (k:Float):Float {
 		
 		if (k == 0) return 0; if (k == 1) return 1;
+		var a = this.a;
 		var s:Float;
 		if (a < 1) { a = 1; s = p / 4; }
 		else s = p / (2 * Math.PI) * Math.asin (1 / a);
@@ -65,21 +66,7 @@ private class ElasticEaseIn implements IEasing {
 	
 	public function ease (t:Float, b:Float, c:Float, d:Float):Float {
 		
-		if (t == 0) {
-			return b;
-		}
-		if ((t /= d) == 1) {
-			return b + c;
-		}
-		var s:Float;
-		if (a < Math.abs(c)) {
-			a = c;
-			s = p / 4;
-		}
-		else {
-			s = p / (2 * Math.PI) * Math.asin(c / a);
-		}
-		return -(a * Math.exp(6.931471805599453 * (t -= 1)) * Math.sin((t * d - s) * (2 * Math.PI) / p)) + b;
+		return b + c * calculate (t / d);
 		
 	}
 	
@@ -110,38 +97,22 @@ private class ElasticEaseInOut implements IEasing {
 			return 1;
 		}
 		
-		var p:Float = (0.3 * 1.5);
-		var a:Float = 1;
-		var s:Float = p / 4;
+		var a = this.a;
+		var s:Float;
+		if (a < 1) { a = 1; s = p / 4; }
+		else s = p / (2 * Math.PI) * Math.asin (1 / a);
 		
 		if (k < 1) {
-			return -0.5 * (Math.exp(6.931471805599453 * (k -= 1)) * Math.sin((k - s) * (2 * Math.PI) / p));
+			return -0.5 * (a * Math.exp(6.931471805599453 * (k -= 1)) * Math.sin((k - s) * (2 * Math.PI) / p));
 		}
-		return Math.exp(-6.931471805599453 * (k -= 1)) * Math.sin((k - s) * (2 * Math.PI) / p) * 0.5 + 1;
+		return a * Math.exp(-6.931471805599453 * (k -= 1)) * Math.sin((k - s) * (2 * Math.PI) / p) * 0.5 + 1;
 		
 	}
 	
 	
 	public function ease (t:Float, b:Float, c:Float, d:Float):Float {
 		
-		if (t == 0) {
-			return b;
-		}
-		if ((t /= d / 2) == 2) {
-			return b + c;
-		}
-		var s:Float;
-		if (a < Math.abs(c)) {
-			a = c;
-			s = p / 4;
-		}
-		else {
-			s = p / (2 * Math.PI) * Math.asin(c / a);
-		}
-		if (t < 1) {
-			return -0.5 * (a * Math.exp(6.931471805599453 * (t -= 1)) * Math.sin((t * d - s) * (2 * Math.PI) / p)) + b;
-		}
-		return a * Math.exp(-6.931471805599453 * (t -= 1)) * Math.sin((t * d - s) * (2 * Math.PI) / p) * 0.5 + c + b;
+		return b + c * calculate (t / d);
 		
 	}
 	
@@ -167,6 +138,7 @@ private class ElasticEaseOut implements IEasing {
 	public function calculate (k:Float):Float {
 		
 		if (k == 0) return 0; if (k == 1) return 1;
+		var a = this.a;
 		var s:Float;
 		if (a < 1) { a = 1; s = p / 4; }
 		else s = p / (2 * Math.PI) * Math.asin (1 / a);
@@ -177,21 +149,7 @@ private class ElasticEaseOut implements IEasing {
 	
 	public function ease (t:Float, b:Float, c:Float, d:Float):Float {
 		
-		if (t == 0) {
-			return b;
-		}
-		if ((t /= d) == 1) {
-			return b + c;
-		}
-		var s:Float;
-		if (a < Math.abs(c)) {
-			a = c;
-			s = p / 4;
-		}
-		else {
-			s = p / (2 * Math.PI) * Math.asin(c / a);
-		}
-		return a * Math.exp(-6.931471805599453 * t) * Math.sin((t * d - s) * (2 * Math.PI) / p) + c + b;
+		return b + c * calculate (t / d);
 		
 	}
 	
